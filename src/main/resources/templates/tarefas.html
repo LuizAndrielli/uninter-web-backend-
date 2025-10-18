@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LUIZ AUGUSTO ANDRIELLI - RU 4679100</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .update-btn {
+            background-color: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.2s;
+}
+
+        .update-btn:hover {
+            background-color: #27ae60;
+}
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        /* Form de criação */
+        form {
+            background-color: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        form input[type="text"], form input[type="date"] {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        form button {
+            padding: 8px 20px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        form button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Tabela */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f0f4f8;
+        }
+
+        tr:hover {
+            background-color: #e1e8f0;
+        }
+
+        td form {
+            display: flex;
+            gap: 5px;
+        }
+
+        td form input {
+            flex: auto;
+        }
+
+        td form button {
+            flex: none;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        a.delete-btn {
+            text-decoration: none;
+            color: #e74c3c;
+            font-weight: bold;
+            padding: 6px 12px;
+            border: 1px solid #e74c3c;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        a.delete-btn:hover {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            form {
+                flex-direction: column;
+            }
+
+            td form {
+                flex-direction: column;
+            }
+
+            td form input, td form button, a.delete-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>Gerenciamento de Tarefas</h1>
+
+<!-- Form para adicionar tarefa -->
+<h2>Adicionar Tarefa</h2>
+<form th:action="@{/view/tarefas/add}" th:object="${tarefaNova}" method="post">
+    <input type="text" th:field="*{nome}" placeholder="Nome da Tarefa" required/>
+    <input type="date" th:field="*{data}" required/>
+    <input type="text" th:field="*{responsavel}" placeholder="Responsável" required/>
+    <button type="submit">Adicionar</button>
+</form>
+
+<!-- Tabela de tarefas -->
+<h2>Tarefas</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Data</th>
+        <th>Responsável</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="tarefa : ${tarefas}">
+        <td th:text="${tarefa.id}"></td>
+        <td>
+            <form th:action="@{/view/tarefas/update/{id}(id=${tarefa.id})}" method="post">
+                <input type="text" th:name="nome" th:value="${tarefa.nome}" required/>
+        </td>
+        <td>
+            <input type="date" th:name="data" th:value="${tarefa.data}" required/>
+        </td>
+        <td>
+            <input type="text" th:name="responsavel" th:value="${tarefa.responsavel}" required/>
+        </td>
+        <td>
+            <button type="submit" class="update-btn">Atualizar</button>
+            </form>
+            <a th:href="@{/view/tarefas/delete/{id}(id=${tarefa.id})}" class="delete-btn">Deletar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
